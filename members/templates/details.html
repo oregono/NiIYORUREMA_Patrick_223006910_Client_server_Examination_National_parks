@@ -1,0 +1,76 @@
+
+{% extends "master.html" %}
+
+{% block title %}
+  Details about {{ mymember.firstname }} {{ mymember.lastname }}
+{% endblock %}
+
+
+{% block content %}
+  <div class="mycard">
+    <h1>{{ mymember.firstname }} {{ mymember.lastname }}</h1>
+  <p>Phone {{ mymember.phone }}</p>
+  <p>Member since: {{ mymember.joined_date }}</p>
+
+  <p>Back to <a href="/members/">Members</a></p>
+  </div>
+
+{% endblock %}
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+  <title>{{ mymember.firstname }} {{ mymember.lastname }}</title>
+</head>
+<body>
+    {% extends "master.html" %}
+
+    {% block title %}
+      Details about {{ mymember.firstname }} {{ mymember.lastname }}
+    {% endblock %}
+
+
+    {% block content %}
+<h1>{{ mymember.firstname }} {{ mymember.lastname }}</h1>
+
+<p>Phone: {{ mymember.phone }}</p>
+<p>Member since: {{ mymember.joined_date }}</p>
+
+<hr>
+
+<p>Back to <a href="/members">Members</a></p>
+    {% endblock %}
+</body> {% endcomment %}
+
+
+{% comment %}
+{% extends "master.html" %}
+
+{% block title %}
+  Details about {{ mymember.firstname }} {{ mymember.lastname }}
+{% endblock %}
+
+
+{% block content %}
+  <h1>{{ mymember.firstname }} {{ mymember.lastname }}</h1> // WE WILL TALK ABOUT THIS LATER JUST KEEP IT MIND
+
+  <p>Phone {{ mymember.phone }}</p>
+  <p>Member since: {{ mymember.joined_date }}</p>
+
+  <p>Back to <a href="/members">Members</a></p>
+
+{% endblock %} {% endcomment %}
+
+{% comment %} <!DOCTYPE html>
+<html>
+
+<body>
+
+<h1>{{ mymember.firstname }} {{ mymember.lastname }}</h1>
+
+<p>Phone: {{ mymember.phone }}</p>
+<p>Member since: {{ mymember.joined_date }}</p>
+
+<p>Back to <a href="/members">Members</a></p>
+
+</body>
+</html> {% endcomment %}

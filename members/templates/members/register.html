@@ -1,0 +1,596 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Rwanda National Parks</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f7f2;
+            color: #26352b;
+            min-height: 100vh;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            height: 78px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            border-bottom: 1px solid #e8ede7;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #174c35;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: #174c35;
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .brand-name small {
+            display: block;
+            color: #819087;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #56645b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #168052;
+        }
+
+        .nav-links .home-btn {
+            background: #174c35;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 7px;
+        }
+
+        /* MAIN SECTION */
+
+        .main-container {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        /* LEFT INFORMATION */
+
+        .welcome-section {
+            padding: 20px 0;
+        }
+
+        .eyebrow {
+            color: #26815a;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .welcome-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            line-height: 1.2;
+            color: #174c35;
+            margin-bottom: 22px;
+        }
+
+        .welcome-section p {
+            color: #718078;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+
+        .benefit-icon {
+            width: 42px;
+            height: 42px;
+            background: #e5f0e8;
+            color: #216343;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .benefit strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .benefit span {
+            font-size: 12px;
+            color: #829087;
+        }
+
+        /* REGISTRATION CARD */
+
+        .form-card {
+            background: white;
+            padding: 38px;
+            border-radius: 16px;
+            border: 1px solid #e9eee8;
+            box-shadow: 0 15px 45px rgba(26, 62, 42, 0.07);
+        }
+
+        .form-header {
+            margin-bottom: 27px;
+        }
+
+        .form-header h2 {
+            color: #174c35;
+            font-size: 25px;
+            margin-bottom: 9px;
+        }
+
+        .form-header p {
+            font-size: 13px;
+            color: #87938a;
+        }
+
+        /* DJANGO FORM FIELDS */
+
+        .form-card form p {
+            margin-bottom: 17px;
+        }
+
+        .form-card label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #3d5144;
+            margin-bottom: 8px;
+        }
+
+        .form-card input,
+        .form-card select {
+            width: 100%;
+            height: 47px;
+            padding: 0 13px;
+            border: 1px solid #dfe7df;
+            border-radius: 8px;
+            background: #fbfcfa;
+            font-family: inherit;
+            font-size: 13px;
+            color: #34463a;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-card input:focus,
+        .form-card select:focus {
+            border-color: #27845b;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(39, 132, 91, 0.10);
+        }
+
+        .form-card .helptext {
+            display: block;
+            font-size: 11px;
+            line-height: 1.6;
+            color: #8a968d;
+            margin-top: 6px;
+        }
+
+        .form-card ul {
+            margin: 7px 0 0 17px;
+            font-size: 11px;
+            color: #87938a;
+        }
+
+        .errorlist {
+            color: #c0392b !important;
+            font-size: 12px !important;
+            margin: 5px 0 8px 17px !important;
+        }
+
+        .form-errors {
+            background: #fff0ee;
+            color: #b43d32;
+            border: 1px solid #f5d2cd;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 49px;
+            background: #17613f;
+            border: none;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #10472e;
+            transform: translateY(-1px);
+        }
+
+        .login-text {
+            text-align: center;
+            font-size: 13px;
+            color: #849087;
+            margin-top: 23px;
+        }
+
+        .login-text a {
+            color: #17613f;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8b978e;
+            font-size: 12px;
+            border-top: 1px solid #e8ede7;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 850px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                margin: 30px auto;
+                max-width: 600px;
+            }
+
+            .welcome-section {
+                text-align: center;
+            }
+
+            .welcome-section h1 {
+                font-size: 34px;
+            }
+
+            .benefit {
+                justify-content: center;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .brand-name {
+                font-size: 13px;
+            }
+
+            .brand-name small {
+                font-size: 8px;
+            }
+
+            .form-card {
+                padding: 24px 19px;
+            }
+
+            .welcome-section h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="/" class="brand">
+            <div class="brand-icon">🌿</div>
+
+            <div class="brand-name">
+                RWANDA NATIONAL PARKS
+                <small>VISIT PERMIT BOOKING</small>
+            </div>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/admin/" class="home-btn">Admin</a>
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div class="eyebrow">Discover Rwanda Naturally</div>
+
+            <h1>Your next adventure starts here.</h1>
+
+            <p>
+                Create your visitor account and discover the beauty
+                of Rwanda's national parks. Access memorable wildlife
+                experiences, explore nature and manage your visit
+                bookings in one place.
+            </p>
+
+            <div class="benefit">
+                <div class="benefit-icon">🌍</div>
+                <div>
+                    <strong>Explore Rwanda</strong>
+                    <span>Discover four beautiful national parks.</span>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">📅</div>
+                <div>
+                    <strong>Plan Your Visit</strong>
+                    <span>Choose activities and available visit dates.</span>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">🎫</div>
+                <div>
+                    <strong>Manage Your Permits</strong>
+                    <span>Keep your visit information organized.</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- REGISTRATION FORM -->
+        <section class="form-card">
+
+    <div class="form-header">
+        <h2>Create your account</h2>
+        <p>Join us and start planning your Rwanda adventure.</p>
+    </div>
+
+    <form id="registerForm">
+
+        <p>
+            <label for="full_name">Full Name</label>
+            <input type="text" id="full_name" required>
+        </p>
+
+        <p>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required>
+        </p>
+
+        <p>
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" required>
+        </p>
+
+        <p>
+            <label for="nationality">Nationality</label>
+            <input type="text" id="nationality" required>
+        </p>
+
+        <p>
+            <label for="visitor_category">Visitor Category</label>
+            <select id="visitor_category" required>
+                <option value="">Select category</option>
+                {% for value, label in visitor_categories %}
+                    <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            <label for="password">Password</label>
+            <input type="password" id="password" minlength="8" required>
+        </p>
+
+        <p>
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" minlength="8" required>
+        </p>
+
+        <div id="registerMessage" class="form-errors" style="display:none;"></div>
+
+        <button type="submit" class="submit-btn" id="registerButton">
+            Create Visitor Account →
+        </button>
+
+    </form>
+
+    <div class="login-text">
+        Already have an account?
+        <a href="/login/">Sign in</a>
+    </div>
+
+</section>
+
+    </main>
+
+
+    <footer>
+        © 2026 Rwanda National Parks Visit Permit Booking System.
+        All rights reserved.
+    </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="{% static 'members/js/supabase.js' %}"></script>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById('registerButton');
+    const message = document.getElementById('registerMessage');
+
+    const fullName = document.getElementById('full_name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const nationality = document.getElementById('nationality').value.trim();
+    const visitorCategory = document.getElementById('visitor_category').value;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirm_password').value;
+
+    message.style.display = 'none';
+
+    if (password !== confirmPassword) {
+        message.textContent = 'Passwords do not match.';
+        message.style.display = 'block';
+        return;
+    }
+
+    if (password.length < 8) {
+        message.textContent = 'Your password must contain at least 8 characters.';
+        message.style.display = 'block';
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Creating account...';
+
+    try {
+        // 1. Register the user in Supabase.
+        const { data, error } = await window.supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    full_name: fullName
+                }
+            }
+        });
+
+        if (error) throw error;
+
+        // 2. Check whether Supabase created an authenticated session.
+        const session = data.session;
+
+        if (!session) {
+            message.textContent =
+                'Your account was created. Please verify your email, then sign in to complete your Visitor profile.';
+            message.style.display = 'block';
+            return;
+        }
+
+        // 3. Create the Visitor profile in Django.
+        const response = await fetch('/api/visitor-profile/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + session.access_token
+            },
+            body: JSON.stringify({
+                full_name: fullName,
+                phone: phone,
+                nationality: nationality,
+                visitor_category: visitorCategory
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.error ||
+                JSON.stringify(result)
+            );
+        }
+
+        // 4. Redirect to the Visitor dashboard.
+        window.location.href = '/dashboard/';
+
+    } catch (error) {
+        message.textContent = error.message || 'Registration failed.';
+        message.style.display = 'block';
+
+    } finally {
+        button.disabled = false;
+        button.textContent = 'Create Visitor Account →';
+    }
+});
+</script>
+</body>
+</html>

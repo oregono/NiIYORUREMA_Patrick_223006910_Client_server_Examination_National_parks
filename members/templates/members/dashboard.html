@@ -1,0 +1,819 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitor Dashboard | Rwanda National Parks</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #174c35;
+            --green-dark: #103624;
+            --gold: #d6a84f;
+            --background: #f5f7f4;
+            --white: #fff;
+            --text: #26372e;
+            --muted: #7b8980;
+            --border: #e8ede8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .layout { display: flex; min-height: 100vh; }
+
+        .sidebar {
+            width: 250px;
+            background: var(--green-dark);
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+        }
+
+        .brand {
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.5;
+            padding: 0 10px 35px;
+            color: white;
+        }
+
+        .brand span { color: var(--gold); }
+
+        .menu-label {
+            color: #9fb4a5;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+
+        .menu a {
+            display: block;
+            color: #d4e0d7;
+            text-decoration: none;
+            padding: 13px 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            margin-bottom: 5px;
+            transition: .2s;
+        }
+
+        .menu a:hover, .menu a.active {
+            background: rgba(255,255,255,.12);
+            color: white;
+        }
+
+        .menu a.active { border-left: 3px solid var(--gold); }
+
+        .sidebar-bottom { margin-top: auto; }
+
+        .sidebar-bottom a {
+            color: #d4e0d7;
+            text-decoration: none;
+            font-size: 13px;
+            display: block;
+            padding: 12px;
+        }
+
+        .sidebar-bottom form { padding: 0 10px; }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,.25);
+            color: white;
+            width: 100%;
+            padding: 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .logout-btn:hover { background: rgba(255,255,255,.1); }
+
+        .main-content {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px 4%;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .topbar h2 { color: var(--green); font-size: 20px; }
+        .topbar p { color: var(--muted); font-size: 12px; margin-top: 5px; }
+
+        .user-profile { display: flex; align-items: center; gap: 12px; }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--green);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .user-info strong {
+            display: block;
+            font-size: 13px;
+            color: var(--green);
+        }
+
+        .user-info small { color: var(--muted); font-size: 11px; }
+
+        .welcome {
+            background: linear-gradient(115deg, #174c35, #286c49);
+            border-radius: 13px;
+            padding: 35px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #d9e7dc;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 550px;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            margin-top: 22px;
+            background: var(--gold);
+            color: #183c29;
+            padding: 12px 19px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .section-heading { margin-bottom: 18px; }
+        .section-heading h2 { font-size: 17px; color: var(--green); }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 23px;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .icon-green { background: #e8f2eb; }
+        .icon-gold { background: #f8f0df; }
+
+        .stat-card h3 {
+            color: var(--green);
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p { color: var(--muted); font-size: 12px; }
+
+        .table-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .table-header { padding: 22px; border-bottom: 1px solid var(--border); }
+        .table-header h2 { color: var(--green); font-size: 16px; }
+        .table-wrapper { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            background: #fafbf9;
+            color: #7b8980;
+            text-align: left;
+            font-size: 11px;
+            padding: 15px 20px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        td {
+            padding: 17px 20px;
+            border-top: 1px solid #edf0ed;
+            font-size: 12px;
+            color: #4e5d53;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .status-pending { background: #fff4d9; color: #9a742f; }
+        .status-confirmed, .status-successful, .status-active {
+            background: #e6f3e9;
+            color: #267044;
+        }
+
+        .status-cancelled, .status-rejected, .status-failed, .status-revoked {
+            background: #fce9e7;
+            color: #b44338;
+        }
+
+        .status-used, .status-expired, .status-refunded {
+            background: #eeeeee;
+            color: #555;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .empty-state h3 {
+            color: var(--green);
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state a {
+            background: var(--green);
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .message {
+            display: none;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .message.error { display: block; background: #fce9e7; color: #a52d25; }
+        .message.info { display: block; background: #e8f2eb; color: var(--green); }
+
+        .footer {
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        @media(max-width: 950px) {
+            .sidebar { width: 210px; }
+            .main-content { margin-left: 210px; width: calc(100% - 210px); }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 17px;
+            }
+
+            .layout { display: block; }
+            .brand { padding: 0 5px 15px; }
+            .menu { display: flex; flex-wrap: wrap; }
+            .menu-label, .sidebar-bottom { display: none; }
+
+            .menu a { padding: 9px; font-size: 11px; }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 22px 5%;
+            }
+
+            .stats-grid { grid-template-columns: 1fr; }
+            .welcome { padding: 25px; }
+            .welcome h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            RWANDA <span>NATIONAL PARKS</span>
+            <div style="font-size:10px;font-weight:400;color:#b6c9bb;">
+                VISITOR PORTAL
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="menu">
+            <a href="{% url 'dashboard' %}" class="active">▦ &nbsp; Dashboard</a>
+            <a href="{% url 'main' %}#parks">◈ &nbsp; Explore Parks</a>
+            <a href="#my-bookings">▣ &nbsp; My Bookings</a>
+            <a href="#my-payments">▤ &nbsp; Payments</a>
+            <a href="#my-permits">▧ &nbsp; My Permits</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'main' %}">← Back to Homepage</a>
+            <form>
+                <button type="button" class="logout-btn" id="logoutButton">
+                    Logout
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Visitor Dashboard</h2>
+                <p>Manage your national park visits and permits.</p>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar" id="userAvatar">V</div>
+                <div class="user-info">
+                    <strong id="userName">Loading...</strong>
+                    <small id="userEmail">Registered Visitor</small>
+                </div>
+            </div>
+        </header>
+
+        <div id="dashboardMessage" class="message"></div>
+
+        <section class="welcome">
+            <h1>Welcome back, <span id="welcomeName">Visitor</span>!</h1>
+
+            <p>
+                Your next adventure in Rwanda's beautiful national parks
+                starts here. Explore destinations, manage your bookings,
+                and keep track of your visit permits.
+            </p>
+
+            <a href="{% url 'main' %}#parks" class="explore-btn">
+                Explore National Parks →
+            </a>
+        </section>
+
+        <div class="section-heading">
+            <h2>Account Overview</h2>
+        </div>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Total Bookings</p>
+                    <div class="stat-icon icon-green">▣</div>
+                </div>
+                <h3 id="totalBookings">0</h3>
+                <p>Your submitted booking requests</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Payments</p>
+                    <div class="stat-icon icon-gold">▤</div>
+                </div>
+                <h3 id="totalPayments">0</h3>
+                <p>Your recorded payment transactions</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Issued Permits</p>
+                    <div class="stat-icon icon-green">▧</div>
+                </div>
+                <h3 id="totalPermits">0</h3>
+                <p>Your recorded visit permits</p>
+            </div>
+
+        </section>
+
+        <section class="table-card" id="my-bookings">
+            <div class="table-header">
+                <h2>Recent Bookings</h2>
+            </div>
+            <div class="table-wrapper" id="bookingsContainer">
+                <div class="empty-state"><p>Loading bookings...</p></div>
+            </div>
+        </section>
+
+        <section class="table-card" id="my-payments">
+            <div class="table-header">
+                <h2>Payment Records</h2>
+            </div>
+            <div class="table-wrapper" id="paymentsContainer">
+                <div class="empty-state"><p>Loading payments...</p></div>
+            </div>
+        </section>
+
+        <section class="table-card" id="my-permits">
+            <div class="table-header">
+                <h2>Visit Permits</h2>
+            </div>
+            <div class="table-wrapper" id="permitsContainer">
+                <div class="empty-state"><p>Loading permits...</p></div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            © 2026 Rwanda National Parks Visit Permit Booking System.
+            All rights reserved.
+        </footer>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="{% static 'members/js/supabase.js' %}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const message = document.getElementById("dashboardMessage");
+
+    function showMessage(text, type = "error") {
+        message.textContent = text;
+        message.className = "message " + type;
+    }
+
+    function safeText(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    function getRows(data) {
+        if (Array.isArray(data)) return data;
+        if (Array.isArray(data.results)) return data.results;
+        if (Array.isArray(data.data)) return data.data;
+        return [];
+    }
+
+    function statusClass(value) {
+        return "status-" + String(value || "pending").toLowerCase();
+    }
+
+    function formatDate(value) {
+        if (!value) return "—";
+
+        const date = new Date(value + "T00:00:00");
+
+        if (Number.isNaN(date.getTime())) return safeText(value);
+
+        return date.toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    async function apiRequest(url, token) {
+        const response = await fetch(url, {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            }
+        });
+
+        const text = await response.text();
+
+        let data;
+
+        try {
+            data = text ? JSON.parse(text) : {};
+        } catch {
+            throw new Error(
+                "The server returned an HTML response instead of JSON for " + url
+            );
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || data.detail || "Request failed: " + response.status
+            );
+        }
+
+        return data;
+    }
+
+    function renderEmpty(containerId, title, description) {
+        document.getElementById(containerId).innerHTML = `
+            <div class="empty-state">
+                <h3>${safeText(title)}</h3>
+                <p>${safeText(description)}</p>
+            </div>
+        `;
+    }
+
+    function renderBookings(bookings) {
+        const container = document.getElementById("bookingsContainer");
+
+        if (!bookings.length) {
+            renderEmpty(
+                "bookingsContainer",
+                "No bookings yet",
+                "You haven't made any national park visit bookings."
+            );
+            return;
+        }
+
+        container.innerHTML = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>National Park</th>
+                        <th>Activity</th>
+                        <th>Visit Date</th>
+                        <th>Visitors</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${bookings.map(booking => `
+                        <tr>
+                            <td>${safeText(String(booking.booking_reference || "").slice(0, 8))}</td>
+                            <td>${safeText(booking.park_name)}</td>
+                            <td>${safeText(booking.visit_activity)}</td>
+                            <td>${formatDate(booking.visit_date)}</td>
+                            <td>${safeText(booking.visitor_count)}</td>
+                            <td>
+                                <span class="status ${statusClass(booking.status)}">
+                                    ${safeText(booking.status)}
+                                </span>
+                            </td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        `;
+    }
+
+    function renderPayments(payments) {
+        const container = document.getElementById("paymentsContainer");
+
+        if (!payments.length) {
+            renderEmpty(
+                "paymentsContainer",
+                "No payment records",
+                "Your payment transactions will appear here."
+            );
+            return;
+        }
+
+        container.innerHTML = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction Reference</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Payment Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${payments.map(payment => `
+                        <tr>
+                            <td>${safeText(payment.transaction_reference || "—")}</td>
+                            <td>${safeText(payment.amount)} ${safeText(payment.currency)}</td>
+                            <td>${safeText(payment.payment_method)}</td>
+                            <td>
+                                <span class="status ${statusClass(payment.status)}">
+                                    ${safeText(payment.status)}
+                                </span>
+                            </td>
+                            <td>${formatDate(payment.paid_at)}</td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        `;
+    }
+
+    function renderPermits(permits) {
+        const container = document.getElementById("permitsContainer");
+
+        if (!permits.length) {
+            renderEmpty(
+                "permitsContainer",
+                "No permits issued",
+                "Your approved visit permits will appear here."
+            );
+            return;
+        }
+
+        container.innerHTML = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>Permit Number</th>
+                        <th>National Park</th>
+                        <th>Visit Date</th>
+                        <th>Visitors</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${permits.map(permit => `
+                        <tr>
+                            <td>${safeText(permit.permit_number)}</td>
+                            <td>${safeText(permit.park_name)}</td>
+                            <td>${formatDate(permit.visit_date)}</td>
+                            <td>${safeText(permit.visitors)}</td>
+                            <td>
+                                <span class="status ${statusClass(permit.status)}">
+                                    ${safeText(permit.status)}
+                                </span>
+                            </td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        `;
+    }
+
+    try {
+
+        if (!window.supabaseClient) {
+            throw new Error("Supabase client is not initialized. Check supabase.js.");
+        }
+
+        // 1. Check Supabase login session
+        const { data: sessionData, error: sessionError } =
+            await window.supabaseClient.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const session = sessionData.session;
+
+        if (!session) {
+            window.location.href = "/login/";
+            return;
+        }
+
+        const token = session.access_token;
+
+        // 2. Verify the account role using Django
+        const account = await apiRequest("/api/account-role/", token);
+
+        if (account.role !== "VISITOR") {
+            showMessage(
+                "Access denied. This dashboard is only for Visitor accounts. Please use the appropriate login page."
+            );
+
+            await window.supabaseClient.auth.signOut();
+
+            setTimeout(() => {
+                window.location.href = "/login/";
+            }, 2000);
+
+            return;
+        }
+
+        // 3. Get visitor profile
+        const profile = await apiRequest("/api/my-profile/", token);
+
+        const fullName = profile.full_name || "Visitor";
+        const email = profile.email || session.user.email || "";
+
+        document.getElementById("userName").textContent = fullName;
+        document.getElementById("userEmail").textContent = email;
+        document.getElementById("welcomeName").textContent = fullName;
+        document.getElementById("userAvatar").textContent =
+            fullName.charAt(0).toUpperCase();
+
+        // 4. Retrieve bookings, payments and permits
+        const [bookingData, paymentData, permitData] = await Promise.all([
+            apiRequest("/api/bookings/", token),
+            apiRequest("/api/payments/", token),
+            apiRequest("/api/permits/", token)
+        ]);
+
+        const bookings = getRows(bookingData);
+        const payments = getRows(paymentData);
+        const permits = getRows(permitData);
+
+        // 5. Update dashboard statistics
+        document.getElementById("totalBookings").textContent = bookings.length;
+        document.getElementById("totalPayments").textContent = payments.length;
+        document.getElementById("totalPermits").textContent = permits.length;
+
+        // 6. Display records
+        renderBookings(bookings);
+        renderPayments(payments);
+        renderPermits(permits);
+
+    } catch (error) {
+        console.error("Dashboard error:", error);
+
+        showMessage(
+            error.message || "Unable to load your dashboard. Please try again."
+        );
+    }
+
+    // 7. Supabase logout
+    document.getElementById("logoutButton").addEventListener("click", async function () {
+        this.disabled = true;
+        this.textContent = "Logging out...";
+
+        const { error } = await window.supabaseClient.auth.signOut();
+
+        if (error) {
+            showMessage(error.message);
+            this.disabled = false;
+            this.textContent = "Logout";
+            return;
+        }
+
+        window.location.href = "/";
+    });
+
+});
+</script>
+
+</body>
+</html>

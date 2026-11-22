@@ -1,0 +1,523 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Payment | Rwanda National Parks</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="{% static 'members/js/supabase.js' %}"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            color: #26352c;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #176b3a;
+            margin-top: 0;
+        }
+
+        .description {
+            color: #66736a;
+            line-height: 1.6;
+        }
+
+        .booking-details {
+            background: #f1f7f2;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 9px 0;
+            border-bottom: 1px solid #dce7df;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row strong {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .total {
+            font-size: 20px;
+            color: #176b3a;
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background: #176b3a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #8b9c90;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 14px;
+            margin: 20px 0;
+            border-radius: 6px;
+            display: none;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .success {
+            background: #e4f5e9;
+            color: #176b3a;
+        }
+
+        .error {
+            background: #fde8e8;
+            color: #a52222;
+        }
+
+        .notice {
+            background: #fff7df;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #755b17;
+            margin-top: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        a {
+            color: #176b3a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Complete Your Booking Payment</h1>
+
+    <p class="description">
+        Review your booking details and select a payment method
+        to confirm your visit.
+    </p>
+
+    <div id="message" class="message"></div>
+
+    <div id="loading">
+        Loading your booking details...
+    </div>
+
+    <div id="paymentSection" class="hidden">
+
+        <div class="booking-details">
+
+            <div class="detail-row">
+                <span>Booking Reference</span>
+                <strong id="bookingReference">-</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Park</span>
+                <strong id="parkName">-</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Activity</span>
+                <strong id="activityName">-</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Visit Date</span>
+                <strong id="visitDate">-</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Number of Visitors</span>
+                <strong id="visitorCount">-</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Booking Status</span>
+                <strong id="bookingStatus">-</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Total Amount</span>
+                <strong class="total" id="totalAmount">-</strong>
+            </div>
+
+        </div>
+
+        <form id="paymentForm">
+
+            <label for="paymentMethod">Select Payment Method</label>
+
+            <select id="paymentMethod" required>
+                <option value="">-- Choose Payment Method --</option>
+                <option value="MOBILE_MONEY">Mobile Money</option>
+                <option value="CARD">Debit / Credit Card</option>
+                <option value="BANK_TRANSFER">Bank Transfer</option>
+                <option value="CASH">Cash</option>
+            </select>
+
+            <button type="submit" id="payButton">
+                Confirm Payment
+            </button>
+
+        </form>
+
+        <div class="notice">
+            Demonstration mode: this project currently simulates
+            successful payments. No real money will be transferred.
+        </div>
+
+    </div>
+
+
+<div id="successSection" class="hidden">
+
+    <h2>Payment Successful!</h2>
+
+    <p>Your booking has been confirmed successfully.</p>
+
+    <div class="booking-details">
+
+        <h3>Booking Confirmation</h3>
+
+        <div class="detail-row">
+            <span>Booking Reference</span>
+            <strong id="receiptBookingReference">-</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Visit Date</span>
+            <strong id="receiptVisitDate">-</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Visitors</span>
+            <strong id="receiptVisitors">-</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Amount Paid</span>
+            <strong id="receiptAmount">-</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Payment Method</span>
+            <strong id="receiptPaymentMethod">-</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Transaction Reference</span>
+            <strong id="transactionReference">-</strong>
+        </div>
+
+    </div>
+
+    <div class="booking-details">
+
+        <h3>Visitor Permit</h3>
+
+        <div class="detail-row">
+            <span>Permit Number</span>
+            <strong id="permitNumber">-</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Permit Status</span>
+            <strong id="permitStatus">-</strong>
+        </div>
+
+    </div>
+
+    <p>
+        Please keep your permit number for verification
+        when you arrive at the national park.
+    </p>
+
+    <button type="button" onclick="window.location.href='/dashboard/'">
+        Go to Dashboard
+    </button>
+
+</div>
+
+
+<script>
+    const bookingId = "{{ booking_id|escapejs }}";
+
+    const messageBox = document.getElementById('message');
+    const loading = document.getElementById('loading');
+    const paymentSection = document.getElementById('paymentSection');
+    const successSection = document.getElementById('successSection');
+    const paymentForm = document.getElementById('paymentForm');
+    const payButton = document.getElementById('payButton');
+
+    let currentBooking = null;
+    let accessToken = null;
+
+    function showMessage(message, isSuccess = false) {
+        messageBox.textContent = message;
+        messageBox.className = 'message ' +
+            (isSuccess ? 'success' : 'error');
+        messageBox.style.display = 'block';
+    }
+
+    function hideMessage() {
+        messageBox.style.display = 'none';
+    }
+
+    function displayValue(value) {
+        if (value === null || value === undefined || value === '') {
+            return '-';
+        }
+
+        return String(value);
+    }
+
+    async function loadBooking() {
+        try {
+            if (!window.supabaseClient) {
+                throw new Error('Supabase client could not be initialized.');
+            }
+
+            const { data, error } =
+                await window.supabaseClient.auth.getSession();
+
+            if (error) {
+                throw error;
+            }
+
+            const session = data.session;
+
+            if (!session) {
+                window.location.href = '/login/';
+                return;
+            }
+
+            accessToken = session.access_token;
+
+            const response = await fetch('/api/bookings/', {
+                method: 'GET',
+                headers: {
+                    'Authorization': 'Bearer ' + accessToken
+                }
+            });
+
+            const bookings = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    bookings.detail || 'Could not retrieve your bookings.'
+                );
+            }
+
+            const bookingList = Array.isArray(bookings)
+                ? bookings
+                : (bookings.results || []);
+
+            currentBooking = bookingList.find(
+                booking => String(booking.id) === String(bookingId)
+            );
+
+            if (!currentBooking) {
+                throw new Error(
+                    'Booking not found. Make sure you are logged in with the account that created it.'
+                );
+            }
+
+            document.getElementById('bookingReference').textContent =
+                displayValue(currentBooking.booking_reference);
+
+            document.getElementById('parkName').textContent =
+                displayValue(currentBooking.park_name);
+
+            document.getElementById('activityName').textContent =
+                displayValue(currentBooking.activity_name);
+
+            document.getElementById('visitDate').textContent =
+                displayValue(currentBooking.visit_date);
+
+            document.getElementById('visitorCount').textContent =
+                displayValue(currentBooking.visitor_count);
+
+            document.getElementById('bookingStatus').textContent =
+                displayValue(currentBooking.status);
+
+            document.getElementById('totalAmount').textContent =
+                displayValue(currentBooking.total_amount) +
+                ' ' + displayValue(currentBooking.currency || 'RWF');
+
+            loading.classList.add('hidden');
+
+            if (currentBooking.status === 'CONFIRMED') {
+                showMessage(
+                    'This booking has already been confirmed. No additional payment is required.',
+                    true
+                );
+                return;
+            }
+
+            if (currentBooking.status !== 'PENDING') {
+                showMessage(
+                    'This booking cannot be paid because its current status is ' +
+                    currentBooking.status + '.'
+                );
+                return;
+            }
+
+            paymentSection.classList.remove('hidden');
+
+        } catch (error) {
+            loading.classList.add('hidden');
+            showMessage(error.message || 'An error occurred while loading the booking.');
+        }
+    }
+
+    paymentForm.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        hideMessage();
+
+        const paymentMethod =
+            document.getElementById('paymentMethod').value;
+
+        if (!paymentMethod) {
+            showMessage('Please select a payment method.');
+            return;
+        }
+
+        if (!currentBooking || !accessToken) {
+            showMessage('Booking information is not available. Please reload the page.');
+            return;
+        }
+
+        payButton.disabled = true;
+        payButton.textContent = 'Processing Payment...';
+
+        try {
+            const response = await fetch('/api/payments/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + accessToken
+                },
+                body: JSON.stringify({
+                    booking_id: currentBooking.id,
+                    payment_method: paymentMethod
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.detail ||
+                    result.error ||
+                    result.message ||
+                    'Payment could not be completed.'
+                );
+            }
+
+            paymentSection.classList.add('hidden');
+            successSection.classList.remove('hidden');
+
+            const payment = result.payment || {};
+            const permit = result.permit || {};
+
+            document.getElementById('receiptBookingReference').textContent =
+                displayValue(currentBooking.booking_reference);
+
+            document.getElementById('receiptVisitDate').textContent =
+                displayValue(currentBooking.visit_date);
+
+            document.getElementById('receiptVisitors').textContent =
+                displayValue(currentBooking.visitor_count);
+
+            document.getElementById('receiptAmount').textContent =
+                displayValue(payment.amount || currentBooking.total_amount) +
+                ' ' + displayValue(payment.currency || 'RWF');
+
+            const paymentMethods = {
+                MOBILE_MONEY: 'Mobile Money',
+                CARD: 'Debit / Credit Card',
+                BANK_TRANSFER: 'Bank Transfer',
+                CASH: 'Cash'
+            };
+
+            document.getElementById('receiptPaymentMethod').textContent =
+                paymentMethods[payment.payment_method] ||
+                displayValue(payment.payment_method);
+
+            document.getElementById('transactionReference').textContent =
+                displayValue(payment.transaction_reference);
+
+            document.getElementById('permitNumber').textContent =
+                displayValue(permit.permit_number);
+
+            document.getElementById('permitStatus').textContent =
+                displayValue(permit.status);
+        } catch (error) {
+            showMessage(error.message || 'Payment failed. Please try again.');
+            payButton.disabled = false;
+            payButton.textContent = 'Confirm Payment';
+        }
+    });
+
+    loadBooking();
+</script>
+
+</body>
+</html>

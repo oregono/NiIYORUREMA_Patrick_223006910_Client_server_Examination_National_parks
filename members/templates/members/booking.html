@@ -1,0 +1,456 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Activity | Rwanda National Parks</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f7f1;
+            color: #26372e;
+        }
+
+        .navbar {
+            background: white;
+            padding: 22px 8%;
+        }
+
+        .logo {
+            color: #174c35;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #d6a84f;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .booking-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.06);
+        }
+
+        .label {
+            color: #a57b2e;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #174c35;
+            font-size: 35px;
+            margin: 12px 0;
+        }
+
+        .description {
+            color: #718077;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .activity-info {
+            background: #eaf2ec;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .activity-info p {
+            margin: 7px 0;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: #174c35;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d9e2db;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            background: white;
+        }
+
+        select:focus, input:focus {
+            outline: 2px solid #d6a84f;
+            border-color: #174c35;
+        }
+
+        .capacity {
+            margin-top: 9px;
+            color: #718077;
+            font-size: 13px;
+        }
+
+        .price {
+            background: #f8f7f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .price strong {
+            color: #174c35;
+            font-size: 23px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            background: #174c35;
+            color: white;
+            padding: 16px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #103624;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 22px;
+            color: #174c35;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        @media(max-width: 600px) {
+            .booking-card {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">
+        RWANDA <span>NATIONAL PARKS</span>
+    </a>
+</nav>
+
+<main class="container">
+
+    <div class="booking-card">
+
+        <div class="label">Visit reservation</div>
+
+        <h1>Book Your Experience</h1>
+
+        <p class="description">
+            Select your preferred visit date and number of visitors.
+        </p>
+
+        <div class="activity-info">
+            <p><strong>Park:</strong> {{ activity.park.name }}</p>
+            <p><strong>Activity:</strong> {{ activity.name }}</p>
+            <p>
+                <strong>Price per visitor:</strong>
+                {{ activity.currency }} {{ activity.price|floatformat:0 }}
+            </p>
+        </div>
+
+        <form id="bookingForm">
+
+            <div class="form-group">
+                <label for="visitSlot">Available visit date</label>
+
+                <select id="visitSlot" required>
+                    <option value="">Loading available dates...</option>
+                </select>
+
+                <div class="capacity" id="capacityInfo">
+                    Select a visit date to see its capacity.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="visitorCount">Number of visitors</label>
+
+                <input
+                    type="number"
+                    id="visitorCount"
+                    min="1"
+                    value="1"
+                    required
+                >
+            </div>
+
+            <div class="price">
+                Estimated total:
+                <strong id="totalPrice">
+                    {{ activity.currency }} {{ activity.price|floatformat:0 }}
+                </strong>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitButton">
+                Continue to Booking
+            </button>
+
+            <div id="bookingMessage" class="message" role="status"></div>
+
+        </form>
+
+        <a href="{% url 'park_detail' activity.park.slug %}" class="back">
+            ← Back to Park
+        </a>
+
+    </div>
+
+</main>
+
+<!-- Load Supabase library first -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+<!-- Load your configured Supabase client second -->
+<script src="{% static 'members/js/supabase.js' %}"></script>
+
+<script>
+    const activityId = Number("{{ activity.id }}");
+    const activityPrice = Number("{{ activity.price }}");
+    const currency = "{{ activity.currency|escapejs }}";
+
+    const slotSelect = document.getElementById('visitSlot');
+    const visitorInput = document.getElementById('visitorCount');
+    const capacityInfo = document.getElementById('capacityInfo');
+    const totalPrice = document.getElementById('totalPrice');
+    const bookingMessage = document.getElementById('bookingMessage');
+    const submitButton = document.getElementById('submitButton');
+    const bookingForm = document.getElementById('bookingForm');
+
+    let availableSlots = [];
+
+    function showMessage(message, success = false) {
+        bookingMessage.textContent = message;
+        bookingMessage.style.color = success ? '#17613f' : '#c0392b';
+    }
+
+    async function loadVisitSlots() {
+        slotSelect.innerHTML =
+            '<option value="">Loading available dates...</option>';
+
+        try {
+            const response = await fetch('/api/visit-slots/');
+
+            if (!response.ok) {
+                throw new Error('Unable to retrieve visit dates.');
+            }
+
+            const slots = await response.json();
+
+            availableSlots = slots.filter(slot =>
+                Number(slot.activity) === activityId &&
+                slot.is_active
+            );
+
+            slotSelect.innerHTML =
+                '<option value="">Select a visit date</option>';
+
+            availableSlots.forEach(slot => {
+                const option = document.createElement('option');
+
+                option.value = slot.id;
+                option.textContent =
+                    slot.visit_date +
+                    (slot.start_time ? ' at ' + slot.start_time : '') +
+                    ' — Capacity: ' + slot.capacity;
+
+                slotSelect.appendChild(option);
+            });
+
+            if (availableSlots.length === 0) {
+                slotSelect.innerHTML =
+                    '<option value="">No available dates currently</option>';
+            }
+
+        } catch (error) {
+            slotSelect.innerHTML =
+                '<option value="">Could not load visit dates</option>';
+
+            showMessage(error.message);
+        }
+    }
+
+    function updatePrice() {
+        const count = Number(visitorInput.value) || 0;
+
+        totalPrice.textContent =
+            currency + ' ' + (activityPrice * count).toLocaleString();
+    }
+
+    function updateCapacity() {
+        const selectedSlot = availableSlots.find(
+            slot => Number(slot.id) === Number(slotSelect.value)
+        );
+
+        if (!selectedSlot) {
+            capacityInfo.textContent =
+                'Select a visit date to see its capacity.';
+            return;
+        }
+
+        capacityInfo.textContent =
+            'Maximum slot capacity: ' + selectedSlot.capacity +
+            ' visitors. Final availability is checked by the server.';
+    }
+
+    async function submitBooking(event) {
+        event.preventDefault();
+
+        showMessage('');
+
+        const visitSlot = Number(slotSelect.value);
+        const visitorCount = Number(visitorInput.value);
+
+        if (!visitSlot || !visitorCount || visitorCount < 1) {
+            showMessage('Please select a visit date and valid visitor count.');
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Processing booking...';
+
+        try {
+            // 1. Get the current Supabase session
+            const { data: sessionData, error: sessionError } =
+                await window.supabaseClient.auth.getSession();
+
+            if (sessionError) {
+                throw sessionError;
+            }
+
+            const session = sessionData.session;
+
+            // 2. Check whether the visitor is logged in
+            if (!session) {
+                showMessage('Please sign in before making a booking.');
+
+                window.location.href = '/login/';
+                return;
+            }
+
+            // 3. Send the booking to Django with the access token
+            const response = await fetch('/api/bookings/', {
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + session.access_token
+                },
+
+                body: JSON.stringify({
+                    visit_slot: visitSlot,
+                    visitor_count: visitorCount
+                })
+            });
+
+            const result = await response.json();
+
+            // 4. Handle Django API errors
+            if (!response.ok) {
+                let errorMessage =
+                    result.detail || result.message || 'Booking failed.';
+
+                if (result.non_field_errors) {
+                    errorMessage = result.non_field_errors.join(' ');
+                }
+
+                if (result.remaining_capacity !== undefined) {
+                    errorMessage +=
+                        ' Remaining capacity: ' +
+                        result.remaining_capacity + '.';
+                }
+
+                throw new Error(errorMessage);
+            }
+
+            // 5. Display successful booking
+            showMessage(
+    'Booking created successfully! Redirecting to payment...',
+    true
+);
+
+submitButton.textContent = 'Redirecting...';
+submitButton.disabled = true;
+
+bookingForm.querySelectorAll('input, select').forEach(field => {
+    field.disabled = true;
+});
+
+// Redirect to the payment page using the booking ID
+window.location.href = `/payment/${result.id}/`;
+
+        } catch (error) {
+            showMessage(error.message);
+
+            submitButton.disabled = false;
+            submitButton.textContent = 'Continue to Booking';
+        }
+    }
+
+    visitorInput.addEventListener('input', updatePrice);
+    slotSelect.addEventListener('change', updateCapacity);
+
+    bookingForm.addEventListener('submit', submitBooking);
+
+    loadVisitSlots();
+</script>
+
+</body>
+</html>
