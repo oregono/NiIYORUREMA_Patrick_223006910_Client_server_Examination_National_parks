@@ -40,10 +40,24 @@ ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv(
         'DJANGO_ALLOWED_HOSTS',
-        '127.0.0.1,localhost'
+        '127.0.0.1,localhost,.vercel.app'
     ).split(',')
     if host.strip()
 ]
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        'DJANGO_CSRF_TRUSTED_ORIGINS',
+        ''
+    ).split(',')
+    if origin.strip()
+]
+
+SECURE_PROXY_SSL_HEADER = (
+    'HTTP_X_FORWARDED_PROTO',
+    'https'
+)
 
 
 # =====================================================
@@ -52,8 +66,8 @@ ALLOWED_HOSTS = [
 
 DEMO_PAYMENTS_ENABLED = os.getenv(
     'DEMO_PAYMENTS_ENABLED',
-    'True'
-).lower() == 'True'
+    'true'
+).lower() == 'true'
 
 
 # =====================================================
