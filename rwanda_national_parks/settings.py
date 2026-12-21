@@ -84,7 +84,7 @@ INSTALLED_APPS = [
 
     'rest_framework',
 
-    'members',
+    'national_parks.apps.MembersConfig',
 ]
 
 
@@ -105,7 +105,7 @@ MIDDLEWARE = [
 ]
 
 
-ROOT_URLCONF = 'my_tenis_club.urls'
+ROOT_URLCONF = 'rwanda_national_parks.urls'
 
 
 # =====================================================
@@ -132,7 +132,7 @@ TEMPLATES = [
 ]
 
 
-WSGI_APPLICATION = 'my_tenis_club.wsgi.application'
+WSGI_APPLICATION = 'rwanda_national_parks.wsgi.application'
 
 
 # =====================================================
@@ -229,7 +229,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
-        'members.authentication.SupabaseJWTAuthentication',
+        'national_parks.authentication.SupabaseJWTAuthentication',
     ],
 
     'DEFAULT_PERMISSION_CLASSES': [

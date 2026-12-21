@@ -2,7 +2,7 @@
 .env
 .env.*
 !.env.example
-my_tenis_club/start.env
+rwanda_national_parks/start.env
 
 # Python cache files
 __pycache__/
